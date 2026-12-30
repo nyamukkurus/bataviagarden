@@ -3,29 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Produk - BataviaGarden</title>
+    <title>Produk - BataviaGarden</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <header>
-        <h1>BataviaGarden</h1>
-        <nav>
-            <a href="index.html">Beranda</a>
-            <a href="products.html">Produk</a>
-            <a href="cart.html">Keranjang</a>
+    <header class="navbar">
+        <a class="brand" href="index.html">BataviaGarden</a>
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+        <nav aria-label="Navigasi utama">
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a class="active" href="products.html">Produk</a></li>
+                <li><a href="cart.html">Keranjang <span class="cart-badge">0</span></a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+            </ul>
         </nav>
     </header>
-    <main>
-        <h2>Daftar Tanaman Hias</h2>
-        <input type="text" id="search" placeholder="Cari tanaman..." />
-    
-        <div id="product-list" class="product-container">
-            <!-- Produk akan dimasukkan oleh JavaScript -->
+    <main class="page-shell">
+        <div class="page-heading">
+            <span class="eyebrow">Katalog tanaman</span>
+            <h1>Produk BataviaGarden</h1>
+            <p>Pilih tanaman hias yang cocok untuk ruang, acara, dan kebutuhan Anda.</p>
         </div>
+        <div class="search-wrap">
+            <label for="search">Cari produk</label>
+            <input type="search" id="search" placeholder="Contoh: Monstera">
+        </div>
+        <div id="product-list" class="product-grid" aria-live="polite"></div>
     </main>
-    <script src="assets/js/products.js"></script>
-    
-
+    <footer><p>© 2026 BataviaGarden. Semua Hak Dilindungi.</p></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/main.js"></script>
     <script src="assets/js/products.js"></script>
 </body>
 </html>

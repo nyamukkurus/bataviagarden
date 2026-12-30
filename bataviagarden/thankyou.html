@@ -4,24 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terima Kasih - BataviaGarden</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <header>
-        <h1>BataviaGarden</h1>
-        <nav>
-            <a href="index.html">Beranda</a>
-            <a href="products.html">Produk</a>
-            <a href="cart.html">Keranjang</a>
+    <header class="navbar">
+        <a class="brand" href="index.html">BataviaGarden</a>
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+        <nav aria-label="Navigasi utama">
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="products.html">Produk</a></li>
+                <li><a href="cart.html">Keranjang <span class="cart-badge">0</span></a></li>
+                <li><a class="active" href="checkout.html">Checkout</a></li>
+            </ul>
         </nav>
     </header>
-
-    <main>
-        <div class="thankyou-container">
-            <h2>Terima Kasih!</h2>
+    <main class="thankyou-page">
+        <section class="thankyou-card fade-in">
+            <span class="thankyou-icon">✓</span>
+            <h1>Terima Kasih!</h1>
             <p>Pesanan Anda telah diterima. Kami akan segera menghubungi Anda untuk konfirmasi lebih lanjut.</p>
-            <a href="index.html"><button>Kembali ke Beranda</button></a>
-        </div>
+            <div id="order-code-wrap" class="order-code" hidden>
+                <span>Kode Pesanan</span>
+                <strong id="order-code"></strong>
+            </div>
+            <a href="index.html" class="btn">Kembali ke Beranda</a>
+        </section>
     </main>
+    <footer><p>© 2026 BataviaGarden. Semua Hak Dilindungi.</p></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>

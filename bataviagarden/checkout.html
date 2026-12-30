@@ -4,70 +4,79 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - BataviaGarden</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <header>
-        <h1>BataviaGarden</h1>
-        <nav>
-            <a href="index.html">Beranda</a>
-            <a href="products.html">Produk</a>
-            <a href="cart.html">Keranjang</a>
+    <header class="navbar">
+        <a class="brand" href="index.html">BataviaGarden</a>
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+        <nav aria-label="Navigasi utama">
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="products.html">Produk</a></li>
+                <li><a href="cart.html">Keranjang <span class="cart-badge">0</span></a></li>
+                <li><a class="active" href="checkout.html">Checkout</a></li>
+            </ul>
         </nav>
     </header>
-
-    <main>
-        <h2>Checkout</h2>
-        
-        <div class="checkout-container">
-            <!-- Ringkasan Pesanan -->
-            <section id="order-summary">
-                <h3>Ringkasan Pesanan</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Produk</th>
-                            <th>Jumlah</th>
-                            <th>Harga</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="checkout-items">
-                        <!-- Produk dari checkout.js -->
-                    </tbody>
-                </table>
-                <p><strong>Total Harga: </strong> Rp <span id="checkout-total">0</span></p>
+    <main class="page-shell">
+        <div class="page-heading">
+            <span class="eyebrow">Pemesanan</span>
+            <h1>Checkout</h1>
+        </div>
+        <div id="checkout-empty" class="empty-state" hidden>
+            <span>🛒</span>
+            <h2>Keranjang masih kosong</h2>
+            <p>Pilih produk terlebih dahulu sebelum melakukan checkout.</p>
+            <a class="btn" href="products.html">Lihat Produk</a>
+        </div>
+        <div id="checkout-content" class="checkout-layout">
+            <section class="checkout-card">
+                <h2>Ringkasan Pesanan</h2>
+                <div class="table-wrap">
+                    <table class="summary-table">
+                        <thead><tr><th>Produk</th><th>Jumlah</th><th>Harga</th><th>Total</th></tr></thead>
+                        <tbody id="order-summary-body"><tr><td colspan="4">Memuat ringkasan...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="summary-total"><span>Total Harga</span><strong id="total-price">Rp 0</strong></div>
             </section>
-
-            <!-- Formulir Checkout -->
-            <section id="customer-info">
-                <h3>Data Penyewa</h3>
+            <section class="checkout-card">
+                <h2>Data Penyewa</h2>
                 <form id="checkout-form">
-    <div class="input-group">
-        <label for="name">Nama:</label>
-        <input type="text" id="name" name="name" required>
-    </div>
-    <div class="input-group">
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-    </div>
-    <div class="input-group">
-        <label for="address">Alamat:</label>
-        <textarea id="address" name="address" required></textarea>
-    </div>
-    <div class="input-group">
-        <label for="product">Produk yang Dipesan:</label>
-        <input type="text" id="product" name="product" required>
-    </div>
-    <button type="submit">Kirim Pesanan</button>
-</form>
-
+                    <div class="input-group">
+                        <label for="name">Nama</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="phone">Telepon</label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="address">Alamat</label>
+                        <textarea id="address" name="address" autocomplete="street-address" required></textarea>
+                    </div>
+                    <input type="hidden" id="order_details" name="order_details">
+                    <button class="btn checkout-btn" type="submit">Kirim Pesanan</button>
+                    <p id="form-error" class="form-status" role="alert"></p>
+                </form>
             </section>
         </div>
     </main>
-
+    <footer><p>© 2026 BataviaGarden. Semua Hak Dilindungi.</p></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/main.js"></script>
     <script src="assets/js/checkout.js"></script>
-    <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
-
 </body>
 </html>
